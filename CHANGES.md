@@ -1,5 +1,11 @@
 # Odfdo Release Notes
 
+## Unreleased
+
+### Fixed
+
+-   Preserve fractional seconds when reading and writing duration values, including spreadsheet time cells.
+
 ## [3.28.1] - 2026-12-29
 
 -   Corrected the CSS3 RGB values for `mediumpurple` and `palevioletred` (PR #75).
