@@ -24,7 +24,6 @@ requires-python = ">=3.11, <4"
 dependencies = [
     "lxml >=4.9.4, <7; python_version >= '3.11' and python_version < '3.13'",
     "lxml >=5.3.0, <7; python_version >= '3.13'",
-    "typing-extensions >=4.15.0",
 ]
 
 [project.urls]
