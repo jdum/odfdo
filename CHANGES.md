@@ -1,5 +1,15 @@
 # Odfdo Release Notes
 
+## [3.28.0] - 2026-11-30
+
+-   Drop `Python 3.10` support. A `support/python3.10` branch is available for critical fixes.
+-   Added `lxml` 6.2.1 to the test suite.
+
+### Changed
+
+-   Added `lxml` 6.2.1 to `tox` test environments and CI matrix.
+-   Rmoved `typing-extensions`dependency that was only required for `Python 3.10`.
+
 ## [3.27.4] - 2026-11-28
 
 -   Note: This version will be the last to support `Python 3.10`.

@@ -62,22 +62,22 @@ doc = [
     "mkdocs-include-markdown-plugin>=7.2.0",
 ]
 dev = [
-    "duckdb>=1.5.6",                            # for recipes about duckdb
+    "duckdb>=1.5.6",       # for recipes about duckdb
     "iniconfig>=2.3.1",
-    "numpy>=2.2.6",                             # for recipes about numpy
-    "openpyxl>=3.1.5",                          # for recipes about openpyxl
-    "pandas>=2.3.3",                            # for recipes about pandas
-    "pillow>=13.0.0; python_version >= '3.11'",
-    "polars>=2.0.0",                            # for recipes about polars
-    "pyexcel>=0.7.6",                           # for recipes about pyexcel
+    "numpy>=2.2.6",        # for recipes about numpy
+    "openpyxl>=3.1.5",     # for recipes about openpyxl
+    "pandas>=2.3.3",       # for recipes about pandas
+    "pillow>=13.0.0",
+    "polars>=2.0.0",       # for recipes about polars
+    "pyexcel>=0.7.6",      # for recipes about pyexcel
     "pytest>=9.2.0",
     "pytest-xdist>=3.8.0",
-    "coverage>=7.16.1",
+    "coverage>=7.18.0",
     "pytest-cov>=7.0.0",
-    "tabulate>=0.10.0",                         # for recipes about tabulate
-    "tox>=4.65.0",
+    "tabulate>=0.10.0",    # for recipes about tabulate
+    "tox>=4.67.17",
     "ruff>=0.17.6",
-    "ty>=0.0.112",
+    "ty>=0.0.113",
 ]
 
 [tool.uv]
