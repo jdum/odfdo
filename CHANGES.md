@@ -1,5 +1,11 @@
 # Odfdo Release Notes
 
+## Unreleased
+
+### Fixed
+
+-   Preserve fractional seconds when reading and writing duration values, including spreadsheet time cells.
+
 ## [3.27.4] - 2026-11-28
 
 -   Note: This version will be the last to support `Python 3.10`.
