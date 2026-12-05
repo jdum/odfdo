@@ -1,5 +1,11 @@
 # Odfdo Release Notes
 
+## Unreleased
+
+### Fixed
+
+-   Preserve fractional seconds when reading and writing duration values, including spreadsheet time cells.
+
 ## [3.28.0] - 2026-12-05
 
 -   Drop `Python 3.10` support. A `support/python3.10` branch is available for critical fixes.
