@@ -30,7 +30,7 @@ from copy import deepcopy
 from decimal import Decimal
 from functools import cache
 from re import search
-from typing import TYPE_CHECKING, Any, NamedTuple, cast
+from typing import TYPE_CHECKING, Any, NamedTuple, Self, cast
 from xml.etree.ElementTree import canonicalize
 
 from lxml.etree import Element as lxml_Element  # ty: ignore[import-not-found]
@@ -40,7 +40,6 @@ from lxml.etree import (  # ty: ignore[import-not-found]
     fromstring,
     tostring,
 )
-from typing_extensions import Self
 
 from .const import (
     ODF_COLOR_PROPERTY,
