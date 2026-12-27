@@ -43,9 +43,15 @@ def test_color_list():
         hexa_color(color)
 
 
-def test_color_name():
-    color = "violet"
-    expected = "#EE82EE"
+@pytest.mark.parametrize(
+    ("color", "expected"),
+    [
+        ("violet", "#EE82EE"),
+        ("mediumpurple", "#9370DB"),
+        ("palevioletred", "#DB7093"),
+    ],
+)
+def test_color_name(color, expected):
     assert hexa_color(color) == expected
 
 
