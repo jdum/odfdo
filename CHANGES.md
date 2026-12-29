@@ -1,5 +1,13 @@
 # Odfdo Release Notes
 
+## [3.28.1] - 2026-12-29
+
+-   Corrected the CSS3 RGB values for `mediumpurple` and `palevioletred` (PR #75).
+
+### Fixed
+
+-   Fixed CSS3 RGB values in `CSS3_COLORMAP` (`src/odfdo/utils/css3_colormap.py`) for `mediumpurple` (`(147, 112, 219)` / `#9370DB`) and `palevioletred` (`(219, 112, 147)` / `#DB7093`) (PR #75).
+
 ## [3.28.0] - 2026-12-05
 
 -   Drop `Python 3.10` support. A `support/python3.10` branch is available for critical fixes.
