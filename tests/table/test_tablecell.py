@@ -162,6 +162,54 @@ def test_delete_cell(table):
     assert table.width == 7
 
 
+def test_append_cell_repeated_row(table):
+    # Set a repetition manually
+    table.get_elements("table:table-row")[2].repeated = 3
+    table.append_cell(3, Cell("Appended"))
+    assert table.get_values() == [
+        [1, 1, 1, 2, 3, 3, 3, None],
+        [1, 1, 1, 2, 3, 3, 3, None],
+        [1, 1, 1, 2, 3, 3, 3, None],
+        [1, 1, 1, 2, 3, 3, 3, "Appended"],
+        [1, 1, 1, 2, 3, 3, 3, None],
+        [1, 2, 3, 4, 5, 6, 7, None],
+    ]
+    # Test columns are synchronized
+    assert table.width == 8
+
+
+def test_delete_cell_repeated_row(table):
+    # Set a repetition manually
+    table.get_elements("table:table-row")[2].repeated = 3
+    table.delete_cell("F4")
+    assert table.get_values() == [
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, None],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 2, 3, 4, 5, 6, 7],
+    ]
+    # Test columns are synchronized
+    assert table.width == 7
+
+
+def test_delete_cell_repeated_row_no_cell(table):
+    # Set a repetition manually
+    table.get_elements("table:table-row")[2].repeated = 3
+    # no cell at this position, the repeated row is not split
+    table.delete_cell("J4")
+    assert table.get_elements("table:table-row")[2].repeated == 3
+    assert table.get_values() == [
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 2, 3, 4, 5, 6, 7],
+    ]
+
+
 def test_get_cell_none_internal():
     table = Table("Test")
     table.set_value("A1", "v1")

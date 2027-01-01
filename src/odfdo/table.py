@@ -1743,6 +1743,8 @@ class Table(MDTable, FormMixin, OfficeFormsMixin, Element):
 
         """
         row = self.get_row(y)
+        # only change this row, not the other rows of the repetition
+        row.repeated = None
         row.set_values(values, style=style, cell_type=cell_type, currency=currency)
         return self.set_row(y, row)  # needed if clones rows
 
@@ -2203,6 +2205,7 @@ class Table(MDTable, FormMixin, OfficeFormsMixin, Element):
         y = self._translate_y_from_any(y)
         row = self._get_row2(y)
         row.y = y
+        row.repeated = None
         cell_back = row.append_cell(cell, clone=False)
         self.set_row(y, row)
         # Update width if necessary
@@ -2232,8 +2235,15 @@ class Table(MDTable, FormMixin, OfficeFormsMixin, Element):
         row = self._get_row2_base(y)
         if row is None:
             raise ValueError
-        row.delete_cell(x)
-        # self.set_row(y, row)
+        repeated = row.repeated or 1
+        if repeated > 1 and x < row.width:
+            # only change this row, not the other rows of the repetition
+            row = row.clone
+            row.repeated = None
+            row.delete_cell(x)
+            self.set_row(y, row, clone=False)
+        else:
+            row.delete_cell(x)
 
     # Columns
 
