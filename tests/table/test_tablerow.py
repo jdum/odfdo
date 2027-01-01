@@ -402,3 +402,47 @@ def test_set_cell_repeated_row():
 def test_get_row2_base_none():
     table = Table("Test")
     assert table._get_row2_base(10) is None
+
+
+def test_set_row_values_repeated_row(table):
+    # Set a repetition manually
+    table.get_elements("table:table-row")[2].repeated = 3
+    table.set_row_values(3, ["a", "b"])
+    assert table.get_values() == [
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        ["a", "b", 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 2, 3, 4, 5, 6, 7],
+    ]
+    # test columns are synchronized
+    assert table.width == 7
+
+
+def test_set_row_values_repeated_row_first(table):
+    # Set a repetition manually
+    table.get_elements("table:table-row")[2].repeated = 3
+    table.set_row_values(2, ["a", "b"])
+    assert table.get_values() == [
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        ["a", "b", 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 1, 1, 2, 3, 3, 3],
+        [1, 2, 3, 4, 5, 6, 7],
+    ]
+
+
+def test_set_row_values_empty_rows_gap():
+    table = Table("Test")
+    table.set_value("A1", "title")
+    # rows 2 and 3 are stored as one repeated empty row
+    table.set_value("A4", "total")
+    table.set_row_values(1, ["a", "b"])
+    assert table.get_values() == [
+        ["title", None],
+        ["a", "b"],
+        [None, None],
+        ["total", None],
+    ]
